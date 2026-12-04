@@ -38,7 +38,7 @@ def dot(c):
 
 
 def hero(c):
-    W, H = 860, 252
+    W, H = 860, 292
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="Dan (Huaiyu Jiang) — LLM inference optimization">', STYLE.format(**c)]
     s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{c["bg"]}"/>')
@@ -97,6 +97,10 @@ def hero(c):
     s.append(f'<line x1="490" y1="178" x2="820" y2="178" stroke="{c["line"]}"/>')
     s.append(f'<text x="490" y="199" class="mono" font-size="10.5" fill="{c["muted"]}">1 target pass → <tspan fill="{c["green"]}">3 accepted</tspan> + <tspan fill="{c["purple"]}">1 fixed</tspan> = 4 tokens</text>')
     s.append(f'<text x="490" y="221" class="mono" font-size="10.5" fill="{c["muted"]}">adaptive: <tspan fill="{c["blue"]}">num_steps</tspan> ← EMA(accept_len)</text>')
+    # background strip
+    s.append(f'<line x1="28" y1="252" x2="832" y2="252" stroke="{c["line"]}"/>')
+    s.append(f'<text x="28" y="275" class="mono k">edu</text><text x="72" y="275" class="mono v">M.S. Columbia{dot(c)}B.S. UC Davis</text>')
+    s.append(f'<text x="360" y="275" class="mono k">prev</text><text x="408" y="275" class="mono v">investment research @ Lucy Labs{dot(c)}Acadian Asset Mgmt</text>')
     s.append('</svg>')
     return "\n".join(s)
 
