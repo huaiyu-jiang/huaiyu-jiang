@@ -55,7 +55,7 @@ def hero(c):
     s.append(f'<rect x="96" y="57" width="7" height="13" rx="1" fill="{c["green"]}" class="cursor"/>')
     s.append(f'<text x="28" y="106"><tspan class="sans" font-size="25" font-weight="700" letter-spacing="-0.02em" fill="{c["text"]}">Dan (Huaiyu Jiang)</tspan>'
              f'<tspan class="mono" font-size="13" fill="{c["muted"]}" dx="12">/ huaiyu-jiang</tspan></text>')
-    s.append(f'<text x="28" y="130" class="sans" font-size="13.5" fill="{c["sub"]}">AI/ML Engineer @ Atlas Cloud{dot(c)}LLM inference optimization</text>')
+    s.append(f'<text x="28" y="130" class="sans" font-size="13.5" fill="{c["sub"]}">AI/ML Engineer @ Atlas Cloud{dot(c)}Inference Optimization</text>')
     s.append(f'<line x1="28" y1="147" x2="452" y2="147" stroke="{c["line"]}"/>')
     rows = [
         ("serving", f'<tspan fill="{c["blue"]}">SGLang</tspan>{dot(c)}spec decoding{dot(c)}PD{dot(c)}KV cache'),

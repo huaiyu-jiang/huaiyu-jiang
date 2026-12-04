@@ -26,7 +26,7 @@
 <text x="28" y="68" class="mono" font-size="12.5" fill="#7d8590"><tspan fill="#3fb950">$</tspan> whoami</text>
 <rect x="96" y="57" width="7" height="13" rx="1" fill="#3fb950" class="cursor"/>
 <text x="28" y="106"><tspan class="sans" font-size="25" font-weight="700" letter-spacing="-0.02em" fill="#e6edf3">Dan (Huaiyu Jiang)</tspan><tspan class="mono" font-size="13" fill="#7d8590" dx="12">/ huaiyu-jiang</tspan></text>
-<text x="28" y="130" class="sans" font-size="13.5" fill="#c9d1d9">AI/ML Engineer @ Atlas Cloud<tspan fill="#484f58"> · </tspan>LLM inference optimization</text>
+<text x="28" y="130" class="sans" font-size="13.5" fill="#c9d1d9">AI/ML Engineer @ Atlas Cloud<tspan fill="#484f58"> · </tspan>Inference Optimization</text>
 <line x1="28" y1="147" x2="452" y2="147" stroke="#21262d"/>
 <text x="28" y="172" class="mono k">serving</text><text x="102" y="172" class="mono v"><tspan fill="#58a6ff">SGLang</tspan><tspan fill="#484f58"> · </tspan>spec decoding<tspan fill="#484f58"> · </tspan>PD<tspan fill="#484f58"> · </tspan>KV cache</text>
 <text x="28" y="196" class="mono k">kernels</text><text x="102" y="196" class="mono v">CUDA (SM90)<tspan fill="#484f58"> · </tspan>Triton<tspan fill="#484f58"> · </tspan><tspan fill="#d29922">Pallas (TPU)</tspan></text>
