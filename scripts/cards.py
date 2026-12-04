@@ -47,7 +47,7 @@ def hero(c):
     s.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="none" stroke="{c["border"]}"/>')
     for i, col in enumerate([c["red"], c["orange"], c["green"]]):
         s.append(f'<circle cx="{22+17*i}" cy="18.5" r="5" fill="{col}" opacity="0.85"/>')
-    s.append(f'<text x="430" y="22.5" text-anchor="middle" class="mono" font-size="12" fill="{c["muted"]}">dan@atlascloud — ~/llm-inference</text>')
+    s.append(f'<text x="430" y="22.5" text-anchor="middle" class="mono" font-size="12" fill="{c["muted"]}">huaiyu-jiang: ~/llm-inference</text>')
     s.append(f'<text x="838" y="22" text-anchor="end" class="mono" font-size="10.5" letter-spacing="0.08em" fill="{c["dim"]}">GPU · TPU · AGENT</text>')
 
     # left column
@@ -212,6 +212,6 @@ def write(name, fn):
 
 
 if __name__ == "__main__":
-    for name, fn in [("hero", hero), ("track-infra", track_infra), ("track-agent", track_agent)]:
+    for name, fn in [("header", hero), ("track-infra", track_infra), ("track-agent", track_agent)]:
         write(name, fn)
     print("static cards written")

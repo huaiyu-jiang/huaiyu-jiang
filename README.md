@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Dan (Huaiyu Jiang) — AI/ML Engineer @ Atlas Cloud, LLM inference optimization" src="./assets/hero-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+    <img alt="Dan (Huaiyu Jiang) — AI/ML Engineer @ Atlas Cloud, LLM inference optimization" src="./assets/header-dark.svg" width="100%" />
   </picture>
 </p>
 
