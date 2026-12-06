@@ -17,7 +17,7 @@
 <rect x="0.5" y="0.5" width="859" height="317" rx="12" fill="#0d1117" stroke="#30363d"/>
 <circle cx="24" cy="25" r="4" fill="#bc8cff"/>
 <text x="36" y="29" class="mono idx" fill="#bc8cff">03 / UPSTREAM CONTRIBUTIONS</text>
-<rect x="607.8" y="14" width="230.2" height="19" rx="9.5" fill="#271a45" stroke="#bc8cff"/><text x="722.9" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#bc8cff">4 merged · 2 approved · 18 working</text>
+<rect x="607.8" y="14" width="230.2" height="19" rx="9.5" fill="#271a45" stroke="#bc8cff"/><text x="722.9" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#bc8cff">6 merged · 2 approved · 18 working</text>
 <line x1="20" y1="42" x2="840" y2="42" stroke="#21262d"/>
 <rect x="22" y="64" width="66" height="17" rx="8.5" fill="#271a45" stroke="#bc8cff"/>
 <text x="55" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#bc8cff">MERGED</text>
