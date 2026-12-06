@@ -29,7 +29,7 @@
 <text x="28" y="130" class="sans" font-size="13.5" fill="#31373d">AI/ML Engineer @ Atlas Cloud<tspan fill="#8c959f"> · </tspan>Inference Optimization</text>
 <line x1="28" y1="147" x2="452" y2="147" stroke="#d8dee4"/>
 <text x="28" y="172" class="mono k">serving</text><text x="102" y="172" class="mono v"><tspan fill="#0969da">SGLang</tspan><tspan fill="#8c959f"> · </tspan>spec decoding<tspan fill="#8c959f"> · </tspan>PD<tspan fill="#8c959f"> · </tspan>KV cache</text>
-<text x="28" y="196" class="mono k">kernels</text><text x="102" y="196" class="mono v">CUDA</text>
+<text x="28" y="196" class="mono k">kernels</text><text x="102" y="196" class="mono v">CUDA<tspan fill="#8c959f"> · </tspan>Triton<tspan fill="#8c959f"> · </tspan><tspan fill="#9a6700">Pallas (TPU)</tspan></text>
 <text x="28" y="220" class="mono k">models</text><text x="102" y="220" class="mono v">LLM<tspan fill="#8c959f"> · </tspan>image/video gen<tspan fill="#8c959f"> · </tspan>digital human</text>
 <rect x="474" y="50" width="362" height="186" rx="8" fill="#f6f8fa" stroke="#d8dee4"/>
 <text x="490" y="70" class="mono sec">SPECULATIVE DECODING</text>
