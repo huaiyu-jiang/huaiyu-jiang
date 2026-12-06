@@ -111,6 +111,8 @@ def build(prs, cfg):
     for key, pr in prs.items():
         tags = {t.lower() for t in re.findall(r"\[([^\]]*)\]", pr["title"].split(":")[0])}
         if tags & skip_tags:
+            if pr["state"] != "CLOSED":  # still counted in the header pill, just not listed
+                counts[pr["state"]] = counts.get(pr["state"], 0) + 1
             continue
         if key in used or key in cfg.get("exclude", []) or pr["state"] == "CLOSED":
             continue
