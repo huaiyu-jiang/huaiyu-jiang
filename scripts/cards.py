@@ -59,7 +59,7 @@ def hero(c):
     s.append(f'<line x1="28" y1="147" x2="452" y2="147" stroke="{c["line"]}"/>')
     rows = [
         ("serving", f'<tspan fill="{c["blue"]}">SGLang</tspan>{dot(c)}spec decoding{dot(c)}PD{dot(c)}KV cache'),
-        ("kernels", f'CUDA (SM90){dot(c)}Triton{dot(c)}<tspan fill="{c["orange"]}">Pallas (TPU)</tspan>'),
+        ("kernels", "CUDA"),
         ("models", f'LLM{dot(c)}image/video gen{dot(c)}digital human'),
     ]
     for i, (k, v) in enumerate(rows):

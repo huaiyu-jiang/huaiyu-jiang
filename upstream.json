@@ -19,5 +19,6 @@
       "pin": true
     }
   },
-  "exclude": ["sgl-project/sglang-torchtpu#2509"]
+  "exclude": [],
+  "exclude_tags": ["CI", "Doc"]
 }

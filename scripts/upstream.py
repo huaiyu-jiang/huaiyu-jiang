@@ -107,7 +107,11 @@ def build(prs, cfg):
         rows.append((st, g["label"], g.get("desc") or clean(members[0]["title"]), g.get("metric", ""),
                      max(m["date"] for m in members), True))
     ov = cfg.get("overrides", {})
+    skip_tags = {t.lower() for t in cfg.get("exclude_tags", [])}
     for key, pr in prs.items():
+        tags = {t.lower() for t in re.findall(r"\[([^\]]*)\]", pr["title"].split(":")[0])}
+        if tags & skip_tags:
+            continue
         if key in used or key in cfg.get("exclude", []) or pr["state"] == "CLOSED":
             continue
         counts[pr["state"]] = counts.get(pr["state"], 0) + 1
