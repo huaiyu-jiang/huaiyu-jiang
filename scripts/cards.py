@@ -195,7 +195,7 @@ def upstream(c, rows, counts, author, hidden=0):
     fy = 64 + 26 * n + 6
     s.append(f'<line x1="20" y1="{fy}" x2="840" y2="{fy}" stroke="{c["line"]}"/>')
     s.append(f'<text x="22" y="{fy+22}" class="mono" font-size="10" fill="{c["muted"]}"><tspan fill="{c["green"]}">$</tspan> gh search prs --author {esc(author)}</text>')
-    s.append(f'<text x="838" y="{fy+22}" text-anchor="end" class="mono" font-size="10" fill="{c["muted"]}">{f"+{hidden} more in review · " if hidden else ""}auto-updated daily · click to view all</text>')
+    s.append(f'<text x="838" y="{fy+22}" text-anchor="end" class="mono" font-size="10" fill="{c["muted"]}">{f"+{hidden} more in review · " if hidden else ""}auto-updated every 3h · click to view all</text>')
     s.append('</svg>')
     return "\n".join(s)
 

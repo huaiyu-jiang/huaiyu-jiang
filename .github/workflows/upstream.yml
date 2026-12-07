@@ -2,11 +2,11 @@ name: Update upstream card
 
 on:
   schedule:
-    - cron: "17 9 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [upstream.json, scripts/**]
+    paths: [upstream.json, scripts/**, .github/workflows/upstream.yml]
 
 permissions:
   contents: write
