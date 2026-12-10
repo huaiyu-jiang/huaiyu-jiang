@@ -17,7 +17,7 @@
 <rect x="0.5" y="0.5" width="859" height="369" rx="12" fill="#0d1117" stroke="#30363d"/>
 <circle cx="24" cy="25" r="4" fill="#bc8cff"/>
 <text x="36" y="29" class="mono idx" fill="#bc8cff">03 / UPSTREAM CONTRIBUTIONS</text>
-<rect x="683.4" y="14" width="154.6" height="19" rx="9.5" fill="#271a45" stroke="#bc8cff"/><text x="760.7" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#bc8cff">13 merged · 14 working</text>
+<rect x="683.4" y="14" width="154.6" height="19" rx="9.5" fill="#271a45" stroke="#bc8cff"/><text x="760.7" y="27" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#bc8cff">13 merged · 20 working</text>
 <line x1="20" y1="42" x2="840" y2="42" stroke="#21262d"/>
 <rect x="22" y="64" width="66" height="17" rx="8.5" fill="#271a45" stroke="#bc8cff"/>
 <text x="55" y="76" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#bc8cff">MERGED</text>
@@ -71,5 +71,5 @@
 <text x="838" y="310.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">in review</text>
 <line x1="20" y1="330" x2="840" y2="330" stroke="#21262d"/>
 <text x="22" y="352" class="mono" font-size="10" fill="#7d8590"><tspan fill="#3fb950">$</tspan> gh search prs --author huaiyu-jiang</text>
-<text x="838" y="352" text-anchor="end" class="mono" font-size="10" fill="#7d8590">+13 more in review · auto-updated every 3h · click to view all</text>
+<text x="838" y="352" text-anchor="end" class="mono" font-size="10" fill="#7d8590">+19 more in review · auto-updated every 3h · click to view all</text>
 </svg>
