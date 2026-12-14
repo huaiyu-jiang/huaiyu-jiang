@@ -66,18 +66,18 @@
 <text x="838" y="284.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">60s → 44s / request</text>
 <rect x="22" y="298" width="66" height="17" rx="8.5" fill="#0f2d1a" stroke="#3fb950"/>
 <text x="55" y="310" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#3fb950">APPROVED</text>
-<text x="100" y="310.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sgl-project/sglang#55815</text>
-<text x="322" y="310.5" class="sans" font-size="12" fill="#c9d1d9">attention: Make the JIT fast_topk deterministic and…</text>
+<text x="100" y="310.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2797</text>
+<text x="322" y="310.5" class="sans" font-size="12" fill="#c9d1d9">e2e: GLM-5.3-Flash MTP tool calls, reasoning and Re…</text>
 <text x="838" y="310.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">approved</text>
 <rect x="22" y="324" width="66" height="17" rx="8.5" fill="#0f2d1a" stroke="#3fb950"/>
 <text x="55" y="336" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#3fb950">APPROVED</text>
-<text x="100" y="336.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2827</text>
-<text x="322" y="336.5" class="sans" font-size="12" fill="#c9d1d9">MiniMax-H3-Image: Serve on the DiT megakernel</text>
+<text x="100" y="336.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2826</text>
+<text x="322" y="336.5" class="sans" font-size="12" fill="#c9d1d9">Qwen-Image-2.1: One exchange-and-attention kernel,…</text>
 <text x="838" y="336.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">approved</text>
 <rect x="22" y="350" width="66" height="17" rx="8.5" fill="#0f2d1a" stroke="#3fb950"/>
 <text x="55" y="362" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#3fb950">APPROVED</text>
-<text x="100" y="362.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2826</text>
-<text x="322" y="362.5" class="sans" font-size="12" fill="#c9d1d9">Qwen-Image-2.1: One exchange-and-attention kernel,…</text>
+<text x="100" y="362.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2827</text>
+<text x="322" y="362.5" class="sans" font-size="12" fill="#c9d1d9">MiniMax-H3-Image: Serve on the DiT megakernel</text>
 <text x="838" y="362.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">approved</text>
 <rect x="22" y="376" width="66" height="17" rx="8.5" fill="#0f2d1a" stroke="#3fb950"/>
 <text x="55" y="388" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#3fb950">APPROVED</text>
@@ -86,8 +86,8 @@
 <text x="838" y="388.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">approved</text>
 <rect x="22" y="402" width="66" height="17" rx="8.5" fill="#0f2d1a" stroke="#3fb950"/>
 <text x="55" y="414" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#3fb950">APPROVED</text>
-<text x="100" y="414.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sglang-torchtpu#2797</text>
-<text x="322" y="414.5" class="sans" font-size="12" fill="#c9d1d9">e2e: GLM-5.3-Flash MTP tool calls, reasoning and Re…</text>
+<text x="100" y="414.5" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sgl-project/sglang#55815</text>
+<text x="322" y="414.5" class="sans" font-size="12" fill="#c9d1d9">attention: Make the JIT fast_topk deterministic and…</text>
 <text x="838" y="414.5" text-anchor="end" class="mono" font-size="11" fill="#7d8590">approved</text>
 <rect x="22" y="428" width="66" height="17" rx="8.5" fill="#2e2108" stroke="#d29922"/>
 <text x="55" y="440" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#d29922">WORKING</text>
