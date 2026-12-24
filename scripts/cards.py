@@ -66,43 +66,97 @@ def hero(c):
         y = 172 + 24 * i
         s.append(f'<text x="28" y="{y}" class="mono k">{k}</text><text x="102" y="{y}" class="mono v">{v}</text>')
 
-    # right panel: speculative decoding draft -> verify
-    px, py, pw, ph = 474, 50, 362, 186
-    s.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="8" fill="{c["panel"]}" stroke="{c["line"]}"/>')
-    s.append(f'<text x="490" y="70" class="mono sec">SPECULATIVE DECODING</text>')
-    s.append(f'<text x="820" y="70" text-anchor="end" class="mono sec">DRAFT → VERIFY</text>')
-    bx0, bw, gap = 566, 44, 7
-    xs = [bx0 + i * (bw + gap) for i in range(5)]
-    s.append(f'<text x="490" y="97" class="mono lbl" letter-spacing="0.04em">DRAFT</text>')
-    s.append(f'<text x="490" y="157" class="mono lbl" letter-spacing="0.04em">VERIFY</text>')
-    for i, x in enumerate(xs):
-        s.append(f'<rect x="{x}" y="83" width="{bw}" height="20" rx="4" fill="{c["blue_bg"]}" stroke="{c["blue"]}" stroke-width="1.1"/>')
-        s.append(f'<text x="{x+bw/2}" y="96.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{c["blue"]}">t{i+1}</text>')
-    # verify row: 3 accepted, 1 rejected (replaced by target token), 1 dropped
-    states = ["ok", "ok", "ok", "rej", "drop"]
-    for i, (x, st) in enumerate(zip(xs, states)):
-        col = {"ok": c["green"], "rej": c["red"], "drop": c["dim"]}[st]
-        s.append(f'<line x1="{x+bw/2}" y1="103" x2="{x+bw/2}" y2="143" stroke="{col}" stroke-width="1.2" '
-                 f'stroke-dasharray="3 2.5" opacity="0.8"/>')
-        if st == "ok":
-            s.append(f'<rect x="{x}" y="143" width="{bw}" height="20" rx="4" fill="{c["green_bg"]}" stroke="{c["green"]}" stroke-width="1.1"/>')
-            s.append(f'<text x="{x+bw/2}" y="156.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{c["green"]}">✓ t{i+1}</text>')
-        elif st == "rej":
-            s.append(f'<rect x="{x}" y="143" width="{bw}" height="20" rx="4" fill="{c["purple_bg"]}" stroke="{c["purple"]}" stroke-width="1.1"/>')
-            s.append(f'<text x="{x+bw/2}" y="156.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{c["purple"]}">t4\'</text>')
-            s.append(f'<text x="{x+bw/2}" y="122" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{c["red"]}">✗</text>')
-        else:
-            s.append(f'<rect x="{x}" y="143" width="{bw}" height="20" rx="4" fill="none" stroke="{c["dim"]}" stroke-dasharray="3 2.5"/>')
-            s.append(f'<text x="{x+bw/2}" y="156.5" text-anchor="middle" class="mono" font-size="10.5" fill="{c["dim"]}">—</text>')
-    s.append(f'<line x1="490" y1="178" x2="820" y2="178" stroke="{c["line"]}"/>')
-    s.append(f'<text x="490" y="199" class="mono" font-size="10.5" fill="{c["muted"]}">1 target pass → <tspan fill="{c["green"]}">3 accepted</tspan> + <tspan fill="{c["purple"]}">1 fixed</tspan> = 4 tokens</text>')
-    s.append(f'<text x="490" y="221" class="mono" font-size="10.5" fill="{c["muted"]}">adaptive: <tspan fill="{c["blue"]}">num_steps</tspan> ← EMA(accept_len)</text>')
+    s.extend(spec_panel(c))
     # background strip
     s.append(f'<line x1="28" y1="252" x2="832" y2="252" stroke="{c["line"]}"/>')
     s.append(f'<text x="28" y="275" class="mono k">edu</text><text x="72" y="275" class="mono v">M.S. Columbia{dot(c)}B.S. UC Davis</text>')
     s.append(f'<text x="360" y="275" class="mono k">prev</text><text x="408" y="275" class="mono v">investment research @ Lucy Labs{dot(c)}Acadian Asset Mgmt</text>')
     s.append('</svg>')
     return "\n".join(s)
+
+
+SPEC_T = 8.0  # seconds per animation loop
+
+
+def spec_panel(c):
+    """Animated speculative decoding panel: draft x4, one parallel target pass, commit 4 tokens."""
+    T, eps = SPEC_T, 0.15
+    css, out, n = [], [], [0]
+
+    def pct(t):
+        return f"{100 * t / T:.2f}%"
+
+    def anim(el, start, end, final=False):
+        """Wrap el so it is visible from start to end (seconds) in each loop."""
+        n[0] += 1
+        k = f"sp{n[0]}"
+        css.append(f"@keyframes {k} {{ 0%, {pct(max(start - eps, 0))} {{ opacity: 0; }} "
+                   f"{pct(start)}, {pct(end)} {{ opacity: 1; }} {pct(min(end + eps, T))}, 100% {{ opacity: 0; }} }}")
+        css.append(f".{k} {{ opacity: 0; animation: {k} {T}s linear infinite; }}")
+        if final:
+            css.append(f"@media (prefers-reduced-motion: reduce) {{ .{k} {{ animation: none; opacity: 1; }} }}")
+        else:
+            css.append(f"@media (prefers-reduced-motion: reduce) {{ .{k} {{ animation: none; opacity: 0; }} }}")
+        out.append(f'<g class="{k}">{el}</g>')
+
+    def box(x, y, word, fg, bg, w=39, dash=False, strike=False):
+        d = ' stroke-dasharray="3 2.5"' if dash else ""
+        t = (f'<rect x="{x}" y="{y}" width="{w}" height="20" rx="4" fill="{bg}" stroke="{fg}" stroke-width="1.1"{d}/>'
+             f'<text x="{x + w / 2}" y="{y + 13.5}" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="{fg}">{word}</text>')
+        if strike:
+            t += f'<line x1="{x + 8}" y1="{y + 10}" x2="{x + w - 8}" y2="{y + 10}" stroke="{fg}" stroke-width="1.3"/>'
+        return t
+
+    sx = [556 + 44 * i for i in range(6)]
+    Y_OUT, Y_DR, Y_TG = 82, 114, 146
+    END = 7.4
+    s = [f'<rect x="474" y="50" width="362" height="186" rx="8" fill="{c["panel"]}" stroke="{c["line"]}"/>',
+         f'<text x="490" y="70" class="mono sec">SPECULATIVE DECODING</text>']
+    for y, lbl in [(Y_OUT, "OUTPUT"), (Y_DR, "DRAFT"), (Y_TG, "TARGET")]:
+        s.append(f'<text x="490" y="{y + 13.5}" class="mono lbl" letter-spacing="0.04em">{lbl}</text>')
+    # prompt tokens already in the output, empty slots
+    for i, w in enumerate(["The", "cat"]):
+        s.append(box(sx[i], Y_OUT, w, c["sub"], c["bar"]))
+    for i in range(2, 6):
+        s.append(f'<rect x="{sx[i]}" y="{Y_OUT}" width="39" height="20" rx="4" fill="none" stroke="{c["line"]}"/>')
+        s.append(f'<rect x="{sx[i]}" y="{Y_DR}" width="39" height="20" rx="4" fill="none" stroke="{c["line"]}" stroke-dasharray="3 2.5"/>')
+
+    # phase caption (top right)
+    phases = [(0.0, 2.3, "1 / DRAFT ×4", c["blue"]), (2.3, 4.6, "2 / VERIFY ×1", c["orange"]),
+              (4.6, END, "3 / COMMIT +4", c["green"])]
+    for i, (a, b, txt, col) in enumerate(phases):
+        anim(f'<text x="820" y="70" text-anchor="end" class="mono sec" fill="{col}">{txt}</text>',
+             a + (0.0 if i == 0 else 0.0), b, final=(i == 2))
+
+    drafts = ["sat", "on", "the", "mat"]
+    # 1. draft model proposes tokens one at a time
+    for k, w in enumerate(drafts):
+        t0 = 0.3 + 0.45 * k
+        anim(box(sx[2 + k], Y_DR, w, c["blue"], c["blue_bg"]), t0, 3.0 + 0.25 * k)
+    # 2. one target forward pass over all 4 positions
+    x0, x1 = sx[2], sx[5] + 39
+    anim(f'<rect x="{x0}" y="{Y_TG}" width="{x1 - x0}" height="20" rx="4" fill="{c["orange_bg"]}" stroke="{c["orange"]}" stroke-width="1.1"/>'
+         f'<text x="{(x0 + x1) / 2}" y="{Y_TG + 13.5}" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{c["orange"]}">verify 4 in 1 pass</text>'
+         + "".join(f'<line x1="{sx[2 + k] + 19.5}" y1="{Y_DR + 20}" x2="{sx[2 + k] + 19.5}" y2="{Y_TG}" stroke="{c["orange"]}" stroke-width="1.1" stroke-dasharray="2 2"/>' for k in range(4)),
+         2.3, 2.95)
+    # verdicts: accept first 3, reject 4th and resample
+    for k in range(4):
+        t0 = 3.0 + 0.25 * k
+        if k < 3:
+            anim(box(sx[2 + k], Y_DR, drafts[k], c["green"], c["green_bg"]), t0, END, final=True)
+            anim(box(sx[2 + k], Y_TG, "✓", c["green"], c["green_bg"]), t0, END, final=True)
+        else:
+            anim(box(sx[5], Y_DR, "mat", c["red"], c["red_bg"], strike=True), t0, END, final=True)
+            anim(box(sx[5], Y_TG, "rug", c["purple"], c["purple_bg"]), t0 + 0.3, END, final=True)
+    # 3. commit to output
+    for k, w in enumerate(["sat", "on", "the", "rug"]):
+        fg, bg = (c["green"], c["green_bg"]) if k < 3 else (c["purple"], c["purple_bg"])
+        anim(box(sx[2 + k], Y_OUT, w, fg, bg), 4.6 + 0.15 * k, END, final=True)
+
+    s.append(f'<line x1="490" y1="180" x2="820" y2="180" stroke="{c["line"]}"/>')
+    s.append(f'<text x="490" y="199" class="mono" font-size="9.5" fill="{c["muted"]}">accept <tspan fill="{c["green"]}">min(1, p/q)</tspan> · else resample <tspan fill="{c["purple"]}">norm(max(0, p−q))</tspan></text>')
+    s.append(f'<text x="490" y="219" class="mono" font-size="9.5" fill="{c["muted"]}">1 target pass → 4 tokens · <tspan fill="{c["blue"]}">num_steps</tspan> ← EMA(accept_len)</text>')
+    return [f'<style>{" ".join(css)}</style>'] + s + out
 
 
 def card_frame(c, W, H, label, color, right, aria):
