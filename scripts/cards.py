@@ -175,6 +175,42 @@ def hbar(c, x, y, w, frac, col, h=6):
             f'<rect x="{x}" y="{y}" width="{w*frac:.1f}" height="{h}" rx="{h/2}" fill="{col}"/>')
 
 
+def pd_panel(c):
+    """Animated PD disaggregation mini-diagram for card 01 (inside the 20,126 384x62 panel)."""
+    T = 2.4
+    s = [f'<style>'
+         f'@keyframes kvx {{ 0% {{ transform: translateX(0); opacity: 0; }} 12% {{ opacity: 1; }} '
+         f'88% {{ opacity: 1; }} 100% {{ transform: translateX(150px); opacity: 0; }} }}'
+         f'.kv {{ animation: kvx {T}s linear infinite; }}'
+         f'.kv1 {{ animation-delay: -{T / 3:.2f}s; }} .kv2 {{ animation-delay: -{2 * T / 3:.2f}s; }}'
+         f'@keyframes tok {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 1; }} }}'
+         f'.tk {{ animation: tok 1.2s ease-in-out infinite; }} .tk1 {{ animation-delay: .3s; }} .tk2 {{ animation-delay: .6s; }}'
+         f'@media (prefers-reduced-motion: reduce) {{ .kv, .tk {{ animation: none; opacity: 1; }} '
+         f'.kv1 {{ transform: translateX(50px); }} .kv2 {{ transform: translateX(100px); }} }}'
+         f'</style>',
+         f'<text x="32" y="141" class="mono lbl">PD DISAGGREGATION</text>',
+         f'<text x="392" y="141" text-anchor="end" class="mono lbl">prefill → <tspan fill="{c["green"]}">KV cache</tspan> → decode</text>']
+    y, h = 151, 26
+    # prefill node: one long prompt, compute-bound
+    s.append(f'<rect x="32" y="{y}" width="96" height="{h}" rx="6" fill="{c["orange_bg"]}" stroke="{c["orange"]}" stroke-width="1.15"/>')
+    s.append(f'<text x="80" y="{y + 11}" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{c["orange"]}">PREFILL</text>')
+    s.append(f'<text x="80" y="{y + 22}" text-anchor="middle" class="mono" font-size="8.5" fill="{c["muted"]}">compute-bound</text>')
+    # decode node: batched token generation, memory-bound
+    s.append(f'<rect x="296" y="{y}" width="96" height="{h}" rx="6" fill="{c["blue_bg"]}" stroke="{c["blue"]}" stroke-width="1.15"/>')
+    s.append(f'<text x="344" y="{y + 11}" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{c["blue"]}">DECODE</text>')
+    s.append(f'<text x="344" y="{y + 22}" text-anchor="middle" class="mono" font-size="8.5" fill="{c["muted"]}">memory-bound</text>')
+    # link + moving KV blocks
+    ly = y + h / 2
+    s.append(f'<line x1="132" y1="{ly}" x2="292" y2="{ly}" stroke="{c["line"]}" stroke-width="1.2" stroke-dasharray="3 3"/>')
+    s.append(f'<polygon points="287,{ly - 3.5} 293,{ly} 287,{ly + 3.5}" fill="{c["muted"]}"/>')
+    for i in range(3):
+        cls = "kv" + ("" if i == 0 else f" kv{i}")
+        s.append(f'<g class="{cls}"><rect x="134" y="{ly - 6}" width="14" height="12" rx="2.5" fill="{c["green_bg"]}" stroke="{c["green"]}" stroke-width="1"/>'
+                 f'<line x1="137" y1="{ly - 2}" x2="145" y2="{ly - 2}" stroke="{c["green"]}" stroke-width="0.9"/>'
+                 f'<line x1="137" y1="{ly + 2}" x2="145" y2="{ly + 2}" stroke="{c["green"]}" stroke-width="0.9"/></g>')
+    return s
+
+
 def track_infra(c):
     W, H = 424, 204
     s = card_frame(c, W, H, "01 / LLM INFERENCE", c["blue"],
@@ -186,15 +222,7 @@ def track_infra(c):
         y = 66 + 22 * i
         s.append(f'<text x="22" y="{y}" class="mono k" font-size="11.5">{k}</text><text x="94" y="{y}" class="mono v" font-size="11.5">{v}</text>')
     s.append(f'<rect x="20" y="126" width="384" height="62" rx="7" fill="{c["panel"]}" stroke="{c["line"]}"/>')
-    s.append(f'<text x="32" y="141" class="mono lbl">MERGED UPSTREAM</text>')
-    s.append(f'<text x="392" y="141" text-anchor="end" class="mono lbl">time, shorter is better</text>')
-    # MiniMax-H3: 60s -> 44s ; Hy4-Flash kernel ~2x -> ~0.5
-    s.append(f'<text x="32" y="161" class="mono lbl" fill="{c["sub"]}">MiniMax-H3 TPU</text>')
-    s.append(hbar(c, 128, 155, 180, 44 / 60, c["orange"]))
-    s.append(f'<text x="392" y="161" text-anchor="end" class="mono lbl" fill="{c["orange"]}">60s → 44s</text>')
-    s.append(f'<text x="32" y="179" class="mono lbl" fill="{c["sub"]}">Hy4-Flash kernel</text>')
-    s.append(hbar(c, 128, 173, 180, 0.5, c["blue"]))
-    s.append(f'<text x="392" y="179" text-anchor="end" class="mono lbl" fill="{c["blue"]}">~2× faster</text>')
+    s.extend(pd_panel(c))
     s.append('</svg>')
     return "\n".join(s)
 
